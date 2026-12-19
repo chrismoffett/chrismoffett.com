@@ -1,6 +1,6 @@
 :root { color-scheme: light dark; --footer-font: "EB Garamond", Georgia, serif; --ink: #2a2723; --muted: #55514b; --bg: #f7f5ee; --accent: #9d2933; }
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #ecebe7; --muted: #9a9893; --bg: #141413; --accent: #e0868d; }
+  :root { --ink: #ecebe7; --muted: #9a9893; --bg: #141413; --accent: #b6313c; }
 }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "EB Garamond", Georgia, serif; -webkit-text-size-adjust: 100%; }
 /* 22px to 35px at the browser's default text size; the rem parts let it grow with a reader's own setting. */
