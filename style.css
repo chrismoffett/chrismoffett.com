@@ -1,16 +1,19 @@
-:root { --footer-font: "EB Garamond", Georgia, serif; --ink: #2a2723; --muted: #77736c; --bg: #f7f5ee; --accent: #9d2933; }
+:root { color-scheme: light dark; --footer-font: "EB Garamond", Georgia, serif; --ink: #2a2723; --muted: #55514b; --bg: #f7f5ee; --accent: #9d2933; }
 @media (prefers-color-scheme: dark) {
   :root { --ink: #ecebe7; --muted: #9a9893; --bg: #141413; --accent: #e0868d; }
 }
 html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "EB Garamond", Georgia, serif; -webkit-text-size-adjust: 100%; }
-main { max-width: 31em; margin: 0 auto; padding: 16vh 24px 10vh; font-size: clamp(22px, 2.9vw, 35px); line-height: 1.42; }
+/* 22px to 35px at the browser's default text size; the rem parts let it grow with a reader's own setting. */
+main { max-width: 31em; margin: 0 auto; padding: 16vh 24px 10vh; font-size: clamp(1.375rem, 2.9vw + 1rem - 16px, 2.1875rem); line-height: 1.42; }
 p { margin: 0 0 .9em; text-wrap: pretty; }
-a { color: inherit; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .22em; text-decoration-color: #9d2933; text-decoration-skip-ink: auto; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .22em; text-decoration-color: var(--accent); text-decoration-skip-ink: auto; }
 a:hover, a:focus-visible { text-decoration-thickness: .08em; }
-/* Run-in name: keep "Moffett" in one text run so the ff ligature holds; no letter-spacing here. */
+/* Run-in name: the page's h1, set inline so it runs into the first paragraph. Keep "Moffett" in one text run so the ff ligature holds; no letter-spacing here. */
+.lead { margin: 0 0 .9em; text-wrap: pretty; }
+.lead > h1, .lead > p { display: inline; margin: 0; }
 .n { font-style: normal; font-weight: 400; font-size: 1.7em; line-height: 0; vertical-align: baseline; }
 /* Footer (option 2b): short red rule, then small-cap links. Change --footer-font to swap the footer typeface. */
-.rule { width: 1.4em; height: 1px; border: 0; background: #9d2933; margin: 2.84em 0 .44em; }
-.contact { font-family: var(--footer-font); font-size: .6em; font-variant-caps: all-small-caps; letter-spacing: .07em; color: #55514b; margin: 0; display: flex; flex-wrap: wrap; gap: .4em 1.8em; }
-.contact a { color: #55514b; text-decoration: none; }
-.contact a:hover, .contact a:focus-visible { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .22em; text-decoration-color: #9d2933; }
+.rule { width: 1.4em; height: 1px; border: 0; background: var(--accent); margin: 2.84em 0 .44em; }
+.contact { font-family: var(--footer-font); font-size: .6em; font-variant-caps: all-small-caps; letter-spacing: .07em; color: var(--muted); margin: 0; display: flex; flex-wrap: wrap; gap: .4em 1.8em; }
+.contact a { color: var(--muted); text-decoration: none; }
+.contact a:hover, .contact a:focus-visible { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .22em; text-decoration-color: var(--accent); }
